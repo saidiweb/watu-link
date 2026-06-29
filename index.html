@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Watu Link - Unganisha</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============================================================
+                   CSS VARIABLES
+                   ============================================================ */
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #4A42C6;
+            --primary-light: #8B83FF;
+            --secondary: #FF6584;
+            --gradient-main: linear-gradient(135deg, #6C63FF, #FF6584);
+            --gradient-bg: linear-gradient(135deg, #0f0f1a, #1a1a2e, #16213e);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --bg-body: #0f0f1a;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --card-bg: rgba(255,255,255,0.04);
+            --card-border: rgba(255,255,255,0.06);
+        }
+
+        .light-mode {
+            --bg-body: #f0f2f5;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --card-bg: rgba(255,255,255,0.8);
+            --card-border: rgba(255,255,255,0.3);
+            --glass-bg: rgba(255,255,255,0.7);
+            --glass-border: rgba(255,255,255,0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ============================================================
+                   RESET & BASE
+                   ============================================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+        .hidden { display: none !important; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* ============================================================
+                   HOME PAGE
+                   ============================================================ */
+        .home-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--gradient-bg);
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .home-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(108, 99, 255, 0.25), transparent 60%),
+                        radial-gradient(circle at 80% 50%, rgba(255, 101, 132, 0.2), transparent 60%);
+            animation: pulseBg 8s infinite alternate;
+        }
+        @keyframes pulseBg {
+            0% { opacity: 0.6; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+        .home-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            animation: fadeUp 0.8s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .home-content .logo {
+            font-family: var(--font-heading);
+            font-size: 72px;
+            font-weight: 900;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, #6C63FF, #FF6584, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(108, 99, 255, 0.25);
+            margin-bottom: 4px;
+        }
+        .home-content .tagline {
+            font-size: 22px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 32px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        .home-content .tagline span {
+            background: linear-gradient(135deg, #FFD700, #FF6584);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+        .home-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-hero {
+            padding: 16px 44px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            font-family: var(--font-body);
+        }
+        .btn-hero.primary {
+            background: var(--gradient-main);
+            color: white;
+        }
+        .btn-hero.primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 50px rgba(108, 99, 255, 0.4);
+        }
+        .btn-hero.outline {
+            background: rgba(255,255,255,0.06);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(6px);
+        }
+        .btn-hero.outline:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-4px) scale(1.03);
+        }
+        .home-features {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .home-features .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            background: rgba(255,255,255,0.04);
+            padding: 8px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .home-features .feature i { color: #FFD700; font-size: 16px; }
+
+        /* ============================================================
+                   AUTH PAGES
+                   ============================================================ */
+        .auth-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--gradient-bg);
+            padding: 20px;
+            position: relative;
+        }
+        .auth-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(108, 99, 255, 0.12), transparent 60%),
+                        radial-gradient(circle at 70% 60%, rgba(255, 101, 132, 0.08), transparent 60%);
+        }
+        .auth-card {
+            position: relative;
+            z-index: 10;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 32px;
+            border-radius: var(--radius);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid var(--glass-border);
+            animation: slideUp 0.6s ease;
+            transition: var(--transition);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .auth-card .brand {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            margin-bottom: 2px;
+        }
+        .auth-card .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 300;
+        }
+        .auth-card label {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-primary);
+            display: block;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+        .auth-card input, .auth-card select {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 6px 0 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        .auth-card input:focus, .auth-card select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+            background: rgba(255,255,255,0.08);
+        }
+        .auth-card input::placeholder, .auth-card textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.25);
+            margin-top: 8px;
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(108, 99, 255, 0.4);
+        }
+        .auth-link {
+            text-align: center;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .auth-link a {
+            color: var(--primary-light);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .auth-link a:hover { color: #FFD700; }
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: rgba(255,255,255,0.4);
+            font-family: var(--font-body);
+        }
+        .lang-btn.active {
+            background: var(--gradient-main);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.25);
+        }
+        .lang-btn:hover { opacity: 0.8; }
+
+        /* ============================================================
+                   MAIN APP
+                   ============================================================ */
+        #mainApp {
+            min-height: 100vh;
+            padding: 16px;
+            background: var(--bg-body);
+            transition: var(--transition);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .nav-bar .brand {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-bar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .nav-bar .user-info #navUsername {
+            font-weight: 600;
+            background: rgba(255,255,255,0.04);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .nav-bar .btn-logout {
+            background: rgba(255,101,132,0.12);
+            border: 1px solid rgba(255,101,132,0.15);
+            color: #FF6584;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-bar .btn-logout:hover {
+            background: rgba(255,101,132,0.2);
+            transform: scale(0.95);
+        }
+        .lang-switch-nav {
+            display: flex;
+            gap: 4px;
+            background: rgba(255,255,255,0.03);
+            padding: 3px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .lang-switch-nav .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 11px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: 0.2s;
+            font-family: var(--font-body);
+        }
+        .lang-switch-nav .lang-btn.active {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: 0 2px 10px rgba(108, 99, 255, 0.2);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-toggle {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 40px;
+            padding: 6px 14px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dark-toggle:hover { background: rgba(255,255,255,0.08); }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .grid { grid-template-columns: 280px 1fr 300px; }
+        }
+        @media (min-width: 1024px) {
+            .grid { grid-template-columns: 300px 1fr 320px; }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 16px;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+        }
+        .card h3 {
+            font-family: var(--font-heading);
+            font-size: 17px;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h3 i { color: var(--primary); }
+
+        /* Posts */
+        .post {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .post:hover { transform: translateY(-4px); box-shadow: 0 12px 48px rgba(0, 0, 0, 0.10); }
+        .post img, .post video {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: var(--radius-sm);
+            margin-top: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        /* Textarea */
+        .post-textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            border: 2px dashed rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.02);
+            color: var(--text-primary);
+            font-size: 15px;
+            min-height: 70px;
+            resize: vertical;
+            outline: none;
+            line-height: 1.6;
+            transition: border-color 0.3s;
+            font-family: var(--font-body);
+        }
+        .post-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.06);
+            background: rgba(255,255,255,0.04);
+        }
+        .post-textarea::placeholder { color: var(--text-secondary); }
+
+        /* Friends & Chips */
+        .friend-item {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: rgba(255,255,255,0.02);
+            border-left: 4px solid transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        .friend-item:hover { background: rgba(255,255,255,0.04); border-left-color: var(--primary); }
+        .online { color: #4ADE80; font-weight: 600; }
+        .offline { color: rgba(255,255,255,0.25); }
+
+        .user-chip {
+            display: inline-block;
+            background: rgba(255,255,255,0.04);
+            padding: 5px 14px;
+            border-radius: 40px;
+            margin: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.04);
+            color: var(--text-secondary);
+        }
+        .user-chip:hover { background: var(--gradient-main); color: white; border-color: transparent; }
+
+        /* Comments */
+        .comment-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .comment-box input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.04);
+            background: rgba(255,255,255,0.02);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: var(--font-body);
+        }
+        .comment-box input::placeholder { color: var(--text-secondary); }
+        .comment-box button {
+            padding: 10px 20px;
+            border-radius: 40px;
+            background: var(--gradient-main);
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .comment-box button:hover { opacity: 0.9; transform: scale(0.96); }
+
+        /* Buttons */
+        .btn-sm {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.04);
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: var(--font-body);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-sm:hover { background: rgba(255,255,255,0.08); }
+        .btn-danger {
+            background: rgba(255,101,132,0.10);
+            color: #FF6584;
+            border-color: rgba(255,101,132,0.12);
+        }
+        .btn-danger:hover { background: rgba(255,101,132,0.18); }
+
+        /* Chat */
+        .chat-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 18px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+        }
+        .chat-panel h3 {
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            padding-bottom: 10px;
+        }
+        #chatMessages {
+            height: 55vh;
+            overflow-y: auto;
+            padding: 10px 6px;
+            background: rgba(0,0,0,0.12);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-height: 150px;
+        }
+        .msg-bubble {
+            padding: 10px 16px;
+            border-radius: 20px;
+            max-width: 85%;
+            word-wrap: break-word;
+            font-size: 14px;
+            animation: fadeIn 0.3s ease;
+            font-family: var(--font-body);
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+        .msg-sent {
+            background: var(--gradient-main);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.2);
+        }
+        .msg-received {
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* Avatar */
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.15);
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 28px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            flex-shrink: 0;
+            box-shadow: 0 8px 30px rgba(108, 99, 255, 0.2);
+        }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* Light mode overrides */
+        .light-mode .post-textarea {
+            background: rgba(0,0,0,0.02);
+            border-color: #d1d5db;
+            color: #1a1a2e;
+        }
+        .light-mode .post-textarea:focus { border-color: var(--primary); }
+        .light-mode .msg-received { background: #f1f5f9; color: #1a1a2e; }
+        .light-mode #chatMessages { background: #f8fafc; }
+        .light-mode .friend-item { color: #1a1a2e; }
+        .light-mode .user-chip { color: #1a1a2e; }
+        .light-mode .card h3 { color: #1a1a2e; }
+        .light-mode .btn-sm { color: #1a1a2e; background: #f1f5f9; }
+        .light-mode .btn-sm:hover { background: #e2e8f0; }
+        .light-mode .auth-card input, .light-mode .auth-card select {
+            background: rgba(0,0,0,0.02);
+            color: #1a1a2e;
+            border-color: #d1d5db;
+        }
+        .light-mode .auth-card input:focus, .light-mode .auth-card select:focus {
+            background: white;
+            border-color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .home-content .logo { font-size: 42px; }
+            .home-content .tagline { font-size: 17px; }
+            .auth-card { padding: 28px 18px; }
+            .nav-bar .brand { font-size: 18px; }
+            .nav-bar .user-info #navUsername { font-size: 12px; padding: 2px 10px; }
+            .card { padding: 14px; }
+            .post { padding: 14px; }
+            .btn-hero { padding: 12px 28px; font-size: 15px; }
+        }
+        @media (max-width: 767px) {
+            .chat-panel { height: 60vh; position: relative; }
+        }
+        @media (min-width: 768px) {
+            .chat-panel { position: sticky; top: 20px; height: 80vh; }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+
+    <!-- ============================================================
+    HOME PAGE
+    ============================================================ -->
+    <div id="homePage" class="home-page">
+        <div class="home-content">
+            <div class="logo">Watu Link</div>
+            <p class="tagline">
+                Unganisha na watu walio karibu nawe &bull; <span>Pata marafiki wapya</span>
+            </p>
+            <div class="home-buttons">
+                <button class="btn-hero primary" onclick="showLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Ingia
+                </button>
+                <button class="btn-hero outline" onclick="showSignup()">
+                    <i class="fas fa-user-plus"></i> Jisajili
+                </button>
+            </div>
+            <div class="home-features">
+                <div class="feature"><i class="fas fa-lock"></i> Salama</div>
+                <div class="feature"><i class="fas fa-users"></i> Bure</div>
+                <div class="feature"><i class="fas fa-comment-dots"></i> Real-time Chat</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    NAVIGATION
+    ============================================================ -->
+    <div id="navBar" class="nav-bar hidden">
+        <div class="brand">🔗 Watu Link</div>
+        <div class="user-info">
+            <span id="navUsername">👤</span>
+            <div class="lang-switch-nav">
+                <button class="lang-btn active" data-lang="sw" onclick="setLanguage('sw')">SW</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+            <button class="dark-toggle" onclick="toggleDarkMode()" id="darkToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn-logout" onclick="handleLogout()" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Toka
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    LOGIN
+    ============================================================ -->
+    <div id="loginPage" class="auth-page hidden">
+        <div class="auth-card">
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="sw" onclick="setLanguage('sw')">SW</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+            <div class="brand">watu-link</div>
+            <p class="subtitle" id="l-login-sub">Unganisha na watu walio karibu nawe</p>
+            <input id="loginEmail" placeholder="Barua pepe (Email)" type="email">
+            <input id="loginPassword" placeholder="Nenosiri (Password)" type="password">
+            <button class="btn-primary" onclick="handleLogin()" id="l-login-btn">
+                <i class="fas fa-sign-in-alt"></i> Ingia
+            </button>
+            <div class="auth-link">
+                <span id="l-no-account">Huna akaunti?</span>
+                <a onclick="showSignup()" id="l-signup-link">Jisajili Hapa</a>
+            </div>
+            <div class="auth-link" style="margin-top:6px;">
+                <a onclick="showHome()" style="color:rgba(255,255,255,0.3); font-weight:400;">← Rudi Nyumbani</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SIGNUP
+    ============================================================ -->
+    <div id="signupPage" class="auth-page hidden">
+        <div class="auth-card">
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="sw" onclick="setLanguage('sw')">SW</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+            <div class="brand">watu-link</div>
+            <p class="subtitle" id="l-signup-sub">Anza safari yako ya kuungana</p>
+            <input id="signupEmail" placeholder="Barua pepe (Email)" type="email">
+            <input id="signupPassword" placeholder="Nenosiri (Password)" type="password">
+            <label id="l-dob-label">📅 Tarehe ya kuzaliwa (Lazima uwe na miaka 16+)</label>
+            <input id="signupDob" type="date">
+            <button class="btn-primary" onclick="handleSignup()" id="l-signup-btn">
+                <i class="fas fa-user-plus"></i> Sajili Sasa
+            </button>
+            <div class="auth-link">
+                <span id="l-have-account">Tayari una akaunti?</span>
+                <a onclick="showLogin()" id="l-login-link">Ingia</a>
+            </div>
+            <div class="auth-link" style="margin-top:6px;">
+                <a onclick="showHome()" style="color:rgba(255,255,255,0.3); font-weight:400;">← Rudi Nyumbani</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    ONBOARDING
+    ============================================================ -->
+    <div id="onboardingPage" class="auth-page hidden">
+        <div class="auth-card" style="max-width:480px;">
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="sw" onclick="setLanguage('sw')">SW</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+            <div class="brand" style="font-size:28px;">✨ Kamilisha</div>
+            <p class="subtitle" id="l-onboard-sub">Tuambie zaidi kukuhusu</p>
+            <input id="onFullName" placeholder="Jina lako kamili / Full Name">
+            <select id="onGender">
+                <option value="">Chagua Jinsia / Gender</option>
+                <option value="mwanaume">Mwanaume / Male</option>
+                <option value="mwanamke">Mwanamke / Female</option>
+            </select>
+            <input id="onCity" placeholder="Mkoa / Region">
+            <input id="onBio" placeholder="Jiambie kitu (Bio) / About you">
+            <button class="btn-primary" onclick="handleOnboarding()" id="l-save-profile">
+                <i class="fas fa-check-circle"></i> Hifadhi na Ingia
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    MAIN APP
+    ============================================================ -->
+    <div id="mainApp" class="hidden">
+        <div class="grid">
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <!-- Profile Picture -->
+                <div class="card">
+                    <h3 id="l-profile-title"><i class="fas fa-user-circle"></i> Picha yako</h3>
+                    <div class="profile-section">
+                        <div class="profile-avatar" id="profilePicPreview">U</div>
+                        <div class="profile-actions">
+                            <input type="file" id="profilePicInput" accept="image/*" style="display:none;">
+                            <button class="btn-sm" onclick="document.getElementById('profilePicInput').click()" id="l-change-pic">
+                                <i class="fas fa-camera"></i> Badilisha
+                            </button>
+                            <button class="btn-sm btn-danger" onclick="handleRemoveProfilePic()" id="l-remove-pic">
+                                <i class="fas fa-trash"></i> Ondoa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Friends -->
+                <div class="card">
+                    <h3 id="l-friends-title"><i class="fas fa-users"></i> Marafiki</h3>
+                    <div id="friendsList"></div>
+                </div>
+
+                <!-- Nearby -->
+                <div class="card">
+                    <h3 id="l-nearby-title"><i class="fas fa-map-marker-alt"></i> Watu Karibu</h3>
+                    <button class="btn-primary" onclick="loadNearby()" id="l-find-nearby" style="margin-bottom:10px; font-size:14px; padding:10px; border-radius:40px;">
+                        <i class="fas fa-search"></i> Tafuta
+                    </button>
+                    <div id="nearbyList"></div>
+                </div>
+
+                <!-- Requests -->
+                <div class="card">
+                    <h3 id="l-requests-title"><i class="fas fa-user-plus"></i> Maombi</h3>
+                    <div id="friendRequests"></div>
+                </div>
+            </div>
+
+            <!-- FEED -->
+            <div class="main-feed">
+                <div class="card">
+                    <h3 id="l-post-title"><i class="fas fa-pen"></i> Chapisha</h3>
+                    <textarea class="post-textarea" id="postContent" placeholder="Una nini moyoni? Shiriki na marafiki..."></textarea>
+                    <input type="file" id="postMedia" accept="image/*,video/*" style="margin:8px 0; color:var(--text-secondary);">
+                    <button class="btn-primary" onclick="handleCreatePost()" id="l-post-btn" style="font-size:15px; padding:12px; border-radius:40px;">
+                        <i class="fas fa-paper-plane"></i> Chapisha
+                    </button>
+                </div>
+                <div id="feed"></div>
+            </div>
+
+            <!-- CHAT -->
+            <div class="chat-panel">
+                <h3 id="l-chat-title"><i class="fas fa-comment-dots"></i> Mazungumzo</h3>
+                <div id="chatUser" style="font-weight:600; color:var(--text-primary); margin-bottom:10px; background:rgba(255,255,255,0.02); padding:6px 16px; border-radius:40px; font-size:14px; border:1px solid rgba(255,255,255,0.03);"></div>
+                <div id="chatMessages"></div>
+                <div style="display:flex; gap:6px; margin-top:10px;">
+                    <input id="chatInput" placeholder="Andika ujumbe..." style="flex:1; padding:10px 16px; border-radius:40px; border:1px solid rgba(255,255,255,0.04); background:rgba(255,255,255,0.02); color:var(--text-primary); font-size:14px; font-family:var(--font-body);">
+                    <button onclick="handleSendMessage()" style="background:var(--gradient-main); color:white; border:none; padding:10px 22px; border-radius:40px; font-weight:700; cursor:pointer; font-size:14px; transition:var(--transition); font-family:var(--font-body); display:flex; align-items:center; gap:6px;" id="l-send-btn">
+                        <i class="fas fa-paper-plane"></i> Tuma
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // ================================================================
+    // 1. TAFSIRI
+    // ================================================================
+    const translations = {
+        sw: {
+            'login-sub': 'Unganisha na watu walio karibu nawe',
+            'login-btn': 'Ingia',
+            'no-account': 'Huna akaunti?',
+            'signup-link': 'Jisajili Hapa',
+            'signup-sub': 'Anza safari yako ya kuungana',
+            'dob-label': '📅 Tarehe ya kuzaliwa (Lazima uwe na miaka 16+)',
+            'signup-btn': 'Sajili Sasa',
+            'have-account': 'Tayari una akaunti?',
+            'login-link': 'Ingia',
+            'onboard-sub': 'Tuambie zaidi kukuhusu',
+            'save-profile': 'Hifadhi na Ingia',
+            'profile-title': 'Picha yako',
+            'change-pic': 'Badilisha',
+            'remove-pic': 'Ondoa',
+            'friends-title': 'Marafiki',
+            'nearby-title': 'Watu Karibu',
+            'find-nearby': 'Tafuta',
+            'requests-title': 'Maombi',
+            'post-title': 'Chapisha',
+            'post-placeholder': 'Una nini moyoni? Shiriki na marafiki...',
+            'post-btn': 'Chapisha',
+            'chat-title': 'Mazungumzo',
+            'chat-placeholder': 'Chagua rafiki kuongea',
+            'send-btn': 'Tuma',
+            'type-msg': 'Andika ujumbe...',
+            'no-friends': 'Huna marafiki bado. Tafuta karibu!',
+            'no-nearby': 'Hakuna watu karibu nawe.',
+            'no-requests': 'Hakuna maombi.',
+            'online': '🟢 Online',
+            'offline': '⚫ Offline',
+            'logout': 'Toka',
+            'delete-post': 'Futa',
+            'comment-placeholder': 'Andika maoni...',
+            'comment-btn': 'Tuma',
+            'accept': 'Kubali',
+            'reject': 'Kataa',
+            'signup-success': '✅ Usajili umefanikiwa! Tafadhali kamilisha profile yako.',
+        },
+        en: {
+            'login-sub': 'Connect with people near you',
+            'login-btn': 'Login',
+            'no-account': "Don't have an account?",
+            'signup-link': 'Sign Up Here',
+            'signup-sub': 'Start your journey to connect',
+            'dob-label': '📅 Date of Birth (Must be 16+)',
+            'signup-btn': 'Sign Up Now',
+            'have-account': 'Already have an account?',
+            'login-link': 'Login',
+            'onboard-sub': 'Tell us more about yourself',
+            'save-profile': 'Save & Enter',
+            'profile-title': 'Your Picture',
+            'change-pic': 'Change',
+            'remove-pic': 'Remove',
+            'friends-title': 'Friends',
+            'nearby-title': 'People Nearby',
+            'find-nearby': 'Find',
+            'requests-title': 'Requests',
+            'post-title': 'Create Post',
+            'post-placeholder': "What's on your mind? Share with friends...",
+            'post-btn': 'Post',
+            'chat-title': 'Chat',
+            'chat-placeholder': 'Choose a friend to chat',
+            'send-btn': 'Send',
+            'type-msg': 'Type a message...',
+            'no-friends': 'No friends yet. Find nearby!',
+            'no-nearby': 'No one nearby.',
+            'no-requests': 'No requests.',
+            'online': '🟢 Online',
+            'offline': '⚫ Offline',
+            'logout': 'Logout',
+            'delete-post': 'Delete',
+            'comment-placeholder': 'Write a comment...',
+            'comment-btn': 'Send',
+            'accept': 'Accept',
+            'reject': 'Reject',
+            'signup-success': '✅ Registration successful! Please complete your profile.',
+        }
+    };
+
+    let currentLang = localStorage.getItem('watu-lang') || 'sw';
+    let darkMode = localStorage.getItem('watu-dark') !== 'false';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('watu-lang', lang);
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        applyTranslations();
+    }
+
+    function applyTranslations() {
+        const t = translations[currentLang];
+        if (!t) return;
+        const map = {
+            'l-login-sub': t['login-sub'],
+            'l-login-btn': t['login-btn'],
+            'l-no-account': t['no-account'],
+            'l-signup-link': t['signup-link'],
+            'l-signup-sub': t['signup-sub'],
+            'l-dob-label': t['dob-label'],
+            'l-signup-btn': t['signup-btn'],
+            'l-have-account': t['have-account'],
+            'l-login-link': t['login-link'],
+            'l-onboard-sub': t['onboard-sub'],
+            'l-save-profile': t['save-profile'],
+            'l-profile-title': t['profile-title'],
+            'l-change-pic': t['change-pic'],
+            'l-remove-pic': t['remove-pic'],
+            'l-friends-title': t['friends-title'],
+            'l-nearby-title': t['nearby-title'],
+            'l-find-nearby': t['find-nearby'],
+            'l-requests-title': t['requests-title'],
+            'l-post-title': t['post-title'],
+            'l-post-btn': t['post-btn'],
+            'l-chat-title': t['chat-title'],
+            'l-send-btn': t['send-btn'],
+            'logoutBtn': t['logout'],
+        };
+        for (const [id, text] of Object.entries(map)) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        }
+        document.getElementById('postContent').placeholder = t['post-placeholder'];
+        document.getElementById('chatInput').placeholder = t['type-msg'];
+        const chatUser = document.getElementById('chatUser');
+        if (chatUser && !currentChatFriendId) {
+            chatUser.innerText = t['chat-placeholder'];
+        }
+        if (document.getElementById('mainApp').classList.contains('hidden') === false) {
+            loadFeed();
+            loadFriends();
+            loadRequests();
+            loadNearby();
+            if (currentChatFriendId) openChat(currentChatFriendId);
+        }
+    }
+
+    // ================================================================
+    // 2. DARK MODE
+    // ================================================================
+    function toggleDarkMode() {
+        darkMode = !darkMode;
+        localStorage.setItem('watu-dark', darkMode);
+        document.body.classList.toggle('light-mode', !darkMode);
+        const icon = document.querySelector('#darkToggle i');
+        if (darkMode) {
+            icon.className = 'fas fa-moon';
+        } else {
+            icon.className = 'fas fa-sun';
+        }
+    }
+
+    function initDarkMode() {
+        if (!darkMode) {
+            document.body.classList.add('light-mode');
+            document.querySelector('#darkToggle i').className = 'fas fa-sun';
+        } else {
+            document.body.classList.remove('light-mode');
+            document.querySelector('#darkToggle i').className = 'fas fa-moon';
+        }
+    }
+
+    // ================================================================
+    // 3. UI NAVIGATION
+    // ================================================================
+    function showHome() {
+        document.getElementById('homePage').classList.remove('hidden');
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('signupPage').classList.add('hidden');
+        document.getElementById('onboardingPage').classList.add('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+    }
+
+    function showLogin() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('loginPage').classList.remove('hidden');
+        document.getElementById('signupPage').classList.add('hidden');
+        document.getElementById('onboardingPage').classList.add('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+        applyTranslations();
+    }
+
+    function showSignup() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('signupPage').classList.remove('hidden');
+        document.getElementById('onboardingPage').classList.add('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+        applyTranslations();
+    }
+
+    function showOnboarding() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('signupPage').classList.add('hidden');
+        document.getElementById('onboardingPage').classList.remove('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('navBar').classList.add('hidden');
+        applyTranslations();
+    }
+
+    function showMainApp() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('signupPage').classList.add('hidden');
+        document.getElementById('onboardingPage').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('navBar').classList.remove('hidden');
+        applyTranslations();
+        if (currentUser) {
+            document.getElementById('navUsername').innerText = '👤 ' + (currentUser.full_name || currentUser.email);
+            updateProfilePicPreview();
+        }
+    }
+
+    function showToast(msg) { alert(msg); }
+
+    // ================================================================
+    // 4. DATA HELPERS (LocalStorage = Database)
+    // ================================================================
+    function getData(key) { return JSON.parse(localStorage.getItem('watu_' + key)) || []; }
+    function setData(key, data) { localStorage.setItem('watu_' + key, JSON.stringify(data)); }
+    function getCurrentUser() { return JSON.parse(localStorage.getItem('watu_current_user')) || null; }
+    function setCurrentUser(user) { localStorage.setItem('watu_current_user', JSON.stringify(user)); }
+    function clearCurrentUser() { localStorage.removeItem('watu_current_user'); }
+    function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 5); }
+    function calculateAge(dob) { const diff = Date.now() - new Date(dob).getTime(); return new Date(diff).getUTCFullYear() - 1970; }
+
+    let currentUser = null;
+    let currentChatFriendId = null;
+
+    // ================================================================
+    // 5. AUTH
+    // ================================================================
+    function handleSignup() {
+        const email = document.getElementById('signupEmail').value.trim();
+        const password = document.getElementById('signupPassword').value.trim();
+        const dob = document.getElementById('signupDob').value;
+        if (!email || !password || !dob) return showToast('Tafadhali jaza sehemu zote.');
+        const age = calculateAge(dob);
+        if (age < 16) return showToast(`Samahani, umri wako ni ${age}. Lazima uwe na miaka 16+.`);
+        const users = getData('users');
+        if (users.find(u => u.email === email)) return showToast('Email hii tayari imesajiliwa.');
+        const newUser = {
+            id: generateId(),
+            email,
+            password,
+            dob,
+            full_name: '',
+            gender: '',
+            city: '',
+            bio: '',
+            profile_pic: '',
+            is_online: true,
+            created_at: new Date().toISOString()
+        };
+        users.push(newUser);
+        setData('users', users);
+        setCurrentUser(newUser);
+        showToast(translations[currentLang]['signup-success']);
+        showOnboarding();
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        const users = getData('users');
+        const user = users.find(u => u.email === email && u.password === password);
+        if (!user) return showToast('Email au password si sahihi.');
+        const updatedUsers = users.map(u => { if (u.id === user.id) u.is_online = true; return u; });
+        setData('users', updatedUsers);
+        user.is_online = true;
+        setCurrentUser(user);
+        if (!user.full_name) { showOnboarding(); }
+        else { enterApp(); }
+    }
+
+    function handleOnboarding() {
+        const user = getCurrentUser();
+        if (!user) return showToast('Tafadhali ingia tena.');
+        const full_name = document.getElementById('onFullName').value.trim();
+        const gender = document.getElementById('onGender').value;
+        const city = document.getElementById('onCity').value.trim();
+        const bio = document.getElementById('onBio').value.trim();
+        if (!full_name || !gender || !city) return showToast('Tafadhali jaza Jina, Jinsia, na Mkoa.');
+        const users = getData('users');
+        const updated = users.map(u => {
+            if (u.id === user.id) {
+                u.full_name = full_name;
+                u.gender = gender;
+                u.city = city;
+                u.bio = bio;
+            }
+            return u;
+        });
+        setData('users', updated);
+        user.full_name = full_name;
+        user.gender = gender;
+        user.city = city;
+        user.bio = bio;
+        setCurrentUser(user);
+        showToast('✅ Profile imehifadhiwa!');
+        enterApp();
+    }
+
+    function handleLogout() {
+        const user = getCurrentUser();
+        if (user) {
+            const users = getData('users');
+            const updated = users.map(u => { if (u.id === user.id) u.is_online = false; return u; });
+            setData('users', updated);
+        }
+        clearCurrentUser();
+        currentChatFriendId = null;
+        showHome();
+        document.getElementById('feed').innerHTML = '';
+        document.getElementById('friendsList').innerHTML = '';
+        document.getElementById('nearbyList').innerHTML = '';
+        document.getElementById('friendRequests').innerHTML = '';
+        document.getElementById('chatMessages').innerHTML = '';
+        document.getElementById('chatUser').innerText = '';
+    }
+
+    function enterApp() {
+        showMainApp();
+        loadFeed();
+        loadFriends();
+        loadRequests();
+        loadNearby();
+        document.getElementById('profilePicInput').onchange = handleProfilePicUpload;
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSendMessage();
+        });
+    }
+
+    // ================================================================
+    // 6. PROFILE PICTURE
+    // ================================================================
+    function updateProfilePicPreview() {
+        const user = getCurrentUser();
+        const avatar = document.getElementById('profilePicPreview');
+        if (user && user.profile_pic) {
+            avatar.innerHTML = `<img src="${user.profile_pic}">`;
+        } else {
+            avatar.innerHTML = user ? user.full_name.charAt(0).toUpperCase() : 'U';
+        }
+    }
+
+    function handleProfilePicUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const base64 = ev.target.result;
+            const user = getCurrentUser();
+            if (!user) return;
+            const users = getData('users');
+            const updated = users.map(u => { if (u.id === user.id) u.profile_pic = base64; return u; });
+            setData('users', updated);
+            user.profile_pic = base64;
+            setCurrentUser(user);
+            updateProfilePicPreview();
+            loadFeed();
+            loadFriends();
+            showToast('✅ Picha imebadilishwa!');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function handleRemoveProfilePic() {
+        if (!confirm(currentLang === 'sw' ? 'Una uhakika unataka kuondoa picha yako?' : 'Are you sure?')) return;
+        const user = getCurrentUser();
+        if (!user) return;
+        const users = getData('users');
+        const updated = users.map(u => { if (u.id === user.id) u.profile_pic = ''; return u; });
+        setData('users', updated);
+        user.profile_pic = '';
+        setCurrentUser(user);
+        updateProfilePicPreview();
+        loadFeed();
+        loadFriends();
+        showToast(currentLang === 'sw' ? '✅ Picha imeondolewa.' : '✅ Picture removed.');
+    }
+
+    // ================================================================
+    // 7. FEED
+    // ================================================================
+    function handleCreatePost() {
+        const user = getCurrentUser();
+        if (!user) return showToast('Tafadhali ingia kwanza.');
+        const content = document.getElementById('postContent').value.trim();
+        const fileInput = document.getElementById('postMedia');
+        const posts = getData('posts');
+        if (!content && !fileInput.files[0]) return showToast('Andika kitu au chagua picha/video.');
+        const processPost = (media_url) => {
+            posts.push({
+                id: generateId(),
+                user_id: user.id,
+                content: content || '',
+                media_url: media_url || '',
+                created_at: new Date().toISOString()
+            });
+            setData('posts', posts);
+            document.getElementById('postContent').value = '';
+            document.getElementById('postMedia').value = '';
+            loadFeed();
+            showToast('✅ Chapisho limetumwa!');
+        };
+        if (fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) { processPost(e.target.result); };
+            reader.readAsDataURL(fileInput.files[0]);
+        } else {
+            processPost('');
+        }
+    }
+
+    function loadFeed() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const posts = getData('posts').sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+        const users = getData('users');
+        const likes = getData('likes');
+        const comments = getData('comments');
+        const container = document.getElementById('feed');
+        container.innerHTML = '';
+        const t = translations[currentLang];
+        if (posts.length === 0) {
+            container.innerHTML = `<div class="card"><p style="color:var(--text-secondary);">${t['no-friends']}</p></div>`;
+            return;
+        }
+        posts.forEach(post => {
+            const author = users.find(u => u.id === post.user_id);
+            const postLikes = likes.filter(l => l.post_id === post.id);
+            const postComments = comments.filter(c => c.post_id === post.id);
+            const isLiked = postLikes.some(l => l.user_id === user.id);
+            const isOwner = post.user_id === user.id;
+            const div = document.createElement('div');
+            div.className = 'post';
+            div.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; justify-content:space-between;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="avatar" style="width:36px;height:36px;font-size:14px;">
+                            ${author && author.profile_pic ? `<img src="${author.profile_pic}">` : (author ? author.full_name.charAt(0).toUpperCase() : '?')}
+                        </div>
+                        <div><strong style="font-family:'Poppins',sans-serif;">${author ? author.full_name : 'Mtumiaji'}</strong><br><span style="font-size:11px; color:var(--text-secondary);">${new Date(post.created_at).toLocaleString()}</span></div>
+                    </div>
+                    ${isOwner ? `<button class="btn-sm btn-danger" onclick="handleDeletePost('${post.id}')"><i class="fas fa-trash"></i> ${t['delete-post']}</button>` : ''}
+                </div>
+                <p>${post.content || ''}</p>
+                ${post.media_url ? (post.media_url.match(/\.(mp4|webm|mov)$/i) ? `<video src="${post.media_url}" controls></video>` : `<img src="${post.media_url}">`) : ''}
+                <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                    <span onclick="handleLike('${post.id}')" style="cursor:pointer; background:rgba(255,255,255,0.03); padding:4px 14px; border-radius:40px; font-size:13px; border:1px solid rgba(255,255,255,0.04);"><i class="fas fa-heart" style="color:${postLikes.length > 0 ? '#FF6584' : 'var(--text-secondary)'};"></i> ${postLikes.length}</span>
+                    <span onclick="toggleComments('${post.id}')" style="cursor:pointer; background:rgba(255,255,255,0.03); padding:4px 14px; border-radius:40px; font-size:13px; border:1px solid rgba(255,255,255,0.04);"><i class="fas fa-comment"></i> ${postComments.length}</span>
+                </div>
+                <div id="comments-${post.id}" style="margin-top:10px; display:none; border-top:1px solid rgba(255,255,255,0.04); padding-top:10px;">
+                    <div id="commentList-${post.id}"></div>
+                    <div class="comment-box">
+                        <input id="commentInput-${post.id}" placeholder="${t['comment-placeholder']}">
+                        <button onclick="handleComment('${post.id}')"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function handleDeletePost(postId) {
+        if (!confirm(translations[currentLang]['delete-post'])) return;
+        let posts = getData('posts').filter(p => p.id !== postId);
+        setData('posts', posts);
+        let likes = getData('likes').filter(l => l.post_id !== postId);
+        setData('likes', likes);
+        let comments = getData('comments').filter(c => c.post_id !== postId);
+        setData('comments', comments);
+        loadFeed();
+    }
+
+    function handleLike(postId) {
+        const user = getCurrentUser();
+        if (!user) return showToast('Ingia kwanza.');
+        let likes = getData('likes');
+        const existing = likes.find(l => l.user_id === user.id && l.post_id === postId);
+        if (existing) { likes = likes.filter(l => l.id !== existing.id); }
+        else { likes.push({ id: generateId(), user_id: user.id, post_id: postId }); }
+        setData('likes', likes);
+        loadFeed();
+    }
+
+    function toggleComments(postId) {
+        const el = document.getElementById('comments-' + postId);
+        if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        if (el.style.display === 'block') loadComments(postId);
+    }
+
+    function loadComments(postId) {
+        const comments = getData('comments').filter(c => c.post_id === postId);
+        const users = getData('users');
+        const list = document.getElementById(`commentList-${postId}`);
+        list.innerHTML = comments.map(c => {
+            const cmtUser = users.find(u => u.id === c.user_id);
+            return `<div style="padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.04); font-size:14px;"><strong style="font-family:'Poppins',sans-serif;">${cmtUser ? cmtUser.full_name : 'Mtumiaji'}</strong>: ${c.content}</div>`;
+        }).join('');
+    }
+
+    function handleComment(postId) {
+        const user = getCurrentUser();
+        if (!user) return showToast('Ingia kwanza.');
+        const input = document.getElementById(`commentInput-${postId}`);
+        const content = input.value.trim();
+        if (!content) return;
+        const comments = getData('comments');
+        comments.push({ id: generateId(), user_id: user.id, post_id: postId, content, created_at: new Date().toISOString() });
+        setData('comments', comments);
+        input.value = '';
+        loadFeed();
+    }
+
+    // ================================================================
+    // 8. FRIENDS & REQUESTS
+    // ================================================================
+    function loadFriends() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const users = getData('users');
+        const friendships = getData('friendships');
+        const friendIds = friendships.filter(f =>
+            (f.user_id === user.id || f.friend_id === user.id) && f.status === 'accepted'
+        ).map(f => f.user_id === user.id ? f.friend_id : f.user_id);
+        const friends = users.filter(u => friendIds.includes(u.id));
+        const div = document.getElementById('friendsList');
+        const t = translations[currentLang];
+        if (friends.length === 0) {
+            div.innerHTML = `<p style="color:var(--text-secondary);">${t['no-friends']}</p>`;
+            return;
+        }
+        div.innerHTML = friends.map(f => `
+            <div class="friend-item" onclick="openChat('${f.id}')">
+                <span><i class="fas fa-user"></i> ${f.full_name}</span>
+                <span class="${f.is_online ? 'online' : 'offline'}">${f.is_online ? t['online'] : t['offline']}</span>
+            </div>
+        `).join('');
+    }
+
+    function loadNearby() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const users = getData('users');
+        const friendships = getData('friendships');
+        const friendIds = friendships.filter(f =>
+            (f.user_id === user.id || f.friend_id === user.id) && f.status === 'accepted'
+        ).map(f => f.user_id === user.id ? f.friend_id : f.user_id);
+        const nearby = users.filter(u =>
+            u.id !== user.id &&
+            !friendIds.includes(u.id) &&
+            u.city && u.city.toLowerCase() === (user.city || '').toLowerCase()
+        );
+        const div = document.getElementById('nearbyList');
+        const t = translations[currentLang];
+        if (nearby.length === 0) {
+            div.innerHTML = `<p style="color:var(--text-secondary);">${t['no-nearby']}</p>`;
+            return;
+        }
+        div.innerHTML = nearby.map(u => `
+            <span class="user-chip" onclick="sendFriendRequest('${u.id}')"><i class="fas fa-user-plus"></i> ${u.full_name} (${u.city})</span>
+        `).join(' ');
+    }
+
+    function loadRequests() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const friendships = getData('friendships');
+        const users = getData('users');
+        const requests = friendships.filter(f => f.friend_id === user.id && f.status === 'pending');
+        const div = document.getElementById('friendRequests');
+        const t = translations[currentLang];
+        if (requests.length === 0) {
+            div.innerHTML = `<p style="color:var(--text-secondary);">${t['no-requests']}</p>`;
+            return;
+        }
+        div.innerHTML = requests.map(r => {
+            const sender = users.find(u => u.id === r.user_id);
+            return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04);">
+                <span><i class="fas fa-user"></i> ${sender ? sender.full_name : 'Mtumiaji'}</span>
+                <div>
+                    <button class="btn-sm" style="background:#4ADE80; color:#0f0f1a;" onclick="acceptFriend('${r.user_id}')"><i class="fas fa-check"></i> ${t['accept']}</button>
+                    <button class="btn-sm btn-danger" onclick="rejectFriend('${r.user_id}')"><i class="fas fa-times"></i> ${t['reject']}</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function sendFriendRequest(friendId) {
+        const user = getCurrentUser();
+        if (!user) return showToast('Ingia kwanza.');
+        if (user.id === friendId) return showToast('Ni wewe mwenyewe!');
+        let friendships = getData('friendships');
+        if (friendships.find(f => (f.user_id === user.id && f.friend_id === friendId) || (f.user_id === friendId && f.friend_id === user.id))) {
+            return showToast('Tayari kuna ombi au ni rafiki.');
+        }
+        friendships.push({ id: generateId(), user_id: user.id, friend_id: friendId, status: 'pending', created_at: new Date().toISOString() });
+        setData('friendships', friendships);
+        showToast('✅ Ombi limetumwa!');
+        loadNearby();
+        loadRequests();
+    }
+
+    function acceptFriend(friendId) {
+        let friendships = getData('friendships');
+        friendships = friendships.map(f => {
+            if (f.user_id === friendId && f.friend_id === getCurrentUser().id && f.status === 'pending') {
+                f.status = 'accepted';
+            }
+            return f;
+        });
+        setData('friendships', friendships);
+        showToast('✅ Umekubaliwa!');
+        loadFriends();
+        loadRequests();
+        loadNearby();
+    }
+
+    function rejectFriend(friendId) {
+        let friendships = getData('friendships');
+        friendships = friendships.filter(f => !(f.user_id === friendId && f.friend_id === getCurrentUser().id && f.status === 'pending'));
+        setData('friendships', friendships);
+        showToast('❌ Umekataa.');
+        loadRequests();
+    }
+
+    // ================================================================
+    // 9. CHAT
+    // ================================================================
+    function openChat(friendId) {
+        currentChatFriendId = friendId;
+        const users = getData('users');
+        const friend = users.find(u => u.id === friendId);
+        document.getElementById('chatUser').innerText = `💬 ${friend ? friend.full_name : 'Mtumiaji'}`;
+        const messages = getData('messages').filter(m =>
+            (m.sender_id === getCurrentUser().id && m.receiver_id === friendId) ||
+            (m.sender_id === friendId && m.receiver_id === getCurrentUser().id)
+        ).sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+        const container = document.getElementById('chatMessages');
+        container.innerHTML = '';
+        if (messages.length === 0) {
+            const placeholder = document.createElement('div');
+            placeholder.style.cssText = 'color:var(--text-secondary); text-align:center; padding:20px; font-size:14px;';
+            placeholder.innerText = currentLang === 'sw' ? 'Hakuna ujumbe bado. Andika kitu!' : 'No messages yet. Say hi!';
+            container.appendChild(placeholder);
+        } else {
+            messages.forEach(m => appendMessage(m));
+        }
+    }
+
+    function appendMessage(msg) {
+        const container = document.getElementById('chatMessages');
+        const div = document.createElement('div');
+        div.className = `msg-bubble ${msg.sender_id === getCurrentUser().id ? 'msg-sent' : 'msg-received'}`;
+        div.innerText = msg.content;
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function handleSendMessage() {
+        const user = getCurrentUser();
+        if (!user) return showToast('Ingia kwanza.');
+        if (!currentChatFriendId) return showToast('Chagua rafiki kuongea.');
+        const input = document.getElementById('chatInput');
+        const content = input.value.trim();
+        if (!content) return;
+        const messages = getData('messages');
+        messages.push({
+            id: generateId(),
+            sender_id: user.id,
+            receiver_id: currentChatFriendId,
+            content,
+            created_at: new Date().toISOString()
+        });
+        setData('messages', messages);
+        input.value = '';
+        openChat(currentChatFriendId);
+    }
+
+    // ================================================================
+    // 10. START APP
+    // ================================================================
+    (function init() {
+        const savedLang = localStorage.getItem('watu-lang') || 'sw';
+        setLanguage(savedLang);
+        initDarkMode();
+        const user = getCurrentUser();
+        if (user && user.full_name) {
+            enterApp();
+        } else if (user && !user.full_name) {
+            showOnboarding();
+        } else {
+            showHome();
+        }
+    })();
+</script>
+</body>
+</html>
